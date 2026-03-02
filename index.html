@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>BetFury Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+        <symbol id="icon-google-white" viewBox="0 0 24 25">
+            <path fill="currentColor" d="M12.19 11.21h8.67q.13.69.14 1.5v.17c0 1.6-.4 3.1-1.12 4.42l.03-.05a8 8 0 0 1-3.06 3.1l-.04.02a9 9 0 0 1-4.45 1.13h-.21q-1.93-.01-3.6-.73l.06.02a9 9 0 0 1-4.86-4.73L3.72 16a8.83 8.83 0 0 1 .02-7.07L3.73 9a9 9 0 0 1 4.83-4.77l.06-.02a9 9 0 0 1 3.54-.7h.04l.15-.01c2.33 0 4.44.9 6 2.36l-2.5 2.35a5 5 0 0 0-3.66-1.4h-.03c-1.04 0-2.01.3-2.84.78l.02-.01a5.7 5.7 0 0 0-2.85 4.92 5.7 5.7 0 0 0 2.83 4.9l.02.02c.8.48 1.78.76 2.82.76h.1q1 0 1.9-.3l-.05.02q.82-.25 1.45-.71h-.02q.57-.41.97-.94l.01-.01q.37-.45.6-1l.02-.02q.17-.4.26-.89v-.03h-5.2z"></path>
+        </symbol>
+        <symbol id="icon-metamask-white" viewBox="0 0 24 25">
+            <path fill="currentColor" fill-rule="evenodd" d="m22 7.83-1.3 4.09 1.3 4.84-1.3 4.35-4.32-1.26-3.24 1.91h-2.27l-3.25-1.91-4.3 1.26L2 16.76l1.31-4.84-1.3-4.09 1.3-5.07 6.73 3.96h3.92l6.73-3.96zm-11.6 11.1.35 1.26h2.5l.36-1.25-.7-.77H11.1zm3.43-3.58-.03.08.3.12 2.4-.59v-.33l-.68-.65h-1.46zm-6.32-.72v.33l2.4.59.3-.12-.03-.07-.54-1.39H8.19zM2.55 7.7l1.36 4.11 2.15-.35 3.22-2.13-5.66-5.67zm12.17 1.63 3.23 2.13 2.14.35 1.36-4.11-1.07-4.04z" clip-rule="evenodd"></path>
+        </symbol>
+        <symbol id="icon-telegram-white" viewBox="0 0 24 25">
+            <path fill="currentColor" d="M16.62 10.28c.55-.56 1.1-1.86-1.2-.28q-3.23 2.24-6.5 4.41a2.7 2.7 0 0 1-2.11.05c-1.38-.42-3-.98-3-.98s-1.1-.7.8-1.44l10.71-4.46 4.65-1.95s1.66-.65 1.52.93c-.05.65-.41 2.93-.78 5.4l-1.15 7.29s-.1 1.06-.88 1.25a3.8 3.8 0 0 1-2.3-.84c-.18-.14-3.45-2.23-4.64-3.25a.9.9 0 0 1-.39-.75.9.9 0 0 1 .43-.74q2.47-2.27 4.84-4.64"></path>
+        </symbol>
+        <symbol id="icon-ton-wallet-white" viewBox="0 0 24 25">
+            <path fill="currentColor" fill-rule="evenodd" d="M5.16 2.5h13.7c.52 0 .96.09 1.48.35.61.26.96.7 1.14 1.05 0 0 0 .08.08.08q.42.66.44 1.57a2.7 2.7 0 0 1-.44 1.57l-8.63 14.83c-.18.35-.53.53-.96.53-.35 0-.7-.18-.96-.53L2.55 7.12c-.18-.35-.53-.78-.53-1.48-.08-.61.09-1.13.35-1.66.26-.52.7-.96 1.31-1.13.52-.35 1.13-.35 1.48-.35m5.76 2.1H5.16c-.35 0-.52 0-.6.08a.7.7 0 0 0-.36.35c-.08.09-.08.26-.08.44 0 .08.08.17.26.52l6.54 11.34zm2.1 0v12.82l6.62-11.43c.1-.17.1-.35.1-.52s0-.35-.1-.44c-.08-.09-.08-.17-.17-.17l-.09-.1c-.17-.08-.35-.08-.6-.08H13z" clip-rule="evenodd"></path>
+        </symbol>
+        <symbol id="icon-trust-wallet-white" viewBox="0 0 20 22">
+            <g fill="currentColor" clip-path="url(#a)"><path fill-opacity=".64" d="M.72 3.53 10.01.5v20.98C3.38 18.68.72 13.32.72 10.3z"></path><path d="M19.29 3.53 10.01.5v20.98c6.63-2.8 9.28-8.16 9.28-11.19z"></path></g>
+            <defs><clipPath id="a"><path fill="currentColor" d="M.7.5h18.6v21H.7z"></path></clipPath></defs>
+        </symbol>
+    </svg>
+    <main class="auth-screen">
+        <section class="auth-card">
+            <header class="banner-section">
+                <button class="close-btn" id="close-modal" aria-label="Close">✕</button>
+                <img src="https://betfury.com/_nuxt/logo.Bl7KuR2q.svg" class="banner-section__logo" alt="Betfury logo">
+                <picture class="picture banner-section__picture">
+                    <source srcset="https://betfury.com/images/modals/login/intro/login-intro-banner-mobile-5@1x.avif 1x, https://betfury.com/images/modals/login/intro/login-intro-banner-mobile-5@2x.avif 2x" type="image/avif">
+                    <source srcset="https://betfury.com/images/modals/login/intro/login-intro-banner-mobile-5@1x.webp 1x, https://betfury.com/images/modals/login/intro/login-intro-banner-mobile-5@2x.webp 2x" type="image/webp">
+                    <source srcset="https://betfury.com/images/modals/login/intro/login-intro-banner-mobile-5@1x.png 1x, https://betfury.com/images/modals/login/intro/login-intro-banner-mobile-5@2x.png 2x" type="image/png">
+                    <img class="picture__image" draggable="false" src="https://betfury.com/images/modals/login/intro/login-intro-banner-mobile-5@1x.png" alt="" width="180" height="164" loading="lazy">
+                </picture>
+                <div class="banner-section__text-wrap">
+                    <div class="banner-section__text">
+                        <p class="banner-section__title">WELCOME<br>BONUS<br>UP TO 590%</p>
+                        <p class="banner-section__desc">+ 225 Free Spins</p>
+                    </div>
+                </div>
+            </header>
+
+            <section class="panel">
+                <div class="tabs" role="tablist" aria-label="Authorization tabs">
+                    <button class="tab active" type="button" role="tab" aria-selected="true">Login</button>
+                    <button class="tab" type="button" role="tab" aria-selected="false">Sign Up</button>
+                </div>
+
+                <form class="login-form" novalidate>
+                    <label class="input-row">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M3 6.8A1.8 1.8 0 0 1 4.8 5h14.4A1.8 1.8 0 0 1 21 6.8v10.4a1.8 1.8 0 0 1-1.8 1.8H4.8A1.8 1.8 0 0 1 3 17.2V6.8Zm2.2-.2 6.8 5.5 6.8-5.5H5.2Zm13.6 10.8V8.9l-6.4 5.2a.6.6 0 0 1-.8 0L5.2 9v8.4h13.6Z"/>
+                        </svg>
+                        <input id="email" type="email" placeholder="Enter your email" autocomplete="email">
+                    </label>
+
+                    <label class="input-row">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 2.8a4.8 4.8 0 0 0-4.8 4.8v2h-.8A2.4 2.4 0 0 0 4 12v7.2a2.4 2.4 0 0 0 2.4 2.4h11.2a2.4 2.4 0 0 0 2.4-2.4V12a2.4 2.4 0 0 0-2.4-2.4h-.8v-2A4.8 4.8 0 0 0 12 2.8Zm-3.2 6.8v-2a3.2 3.2 0 0 1 6.4 0v2H8.8Zm3.2 3a1.8 1.8 0 0 1 .8 3.4v2.4h-1.6V16a1.8 1.8 0 0 1 .8-3.4Z"/>
+                        </svg>
+                        <input id="password" type="password" placeholder="Enter your password" autocomplete="current-password">
+                        <button id="toggle-password" class="eye-btn" type="button" aria-label="Show password">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 6.5c5.1 0 8.8 4.7 9.8 6-.9 1.3-4.6 6-9.8 6S3.2 13.8 2.2 12.5c1-1.3 4.7-6 9.8-6Zm0 2c-3.6 0-6.5 3.1-6.5 4s2.9 4 6.5 4 6.5-3.1 6.5-4-2.9-4-6.5-4Zm0 1.7a2.3 2.3 0 1 1 0 4.6 2.3 2.3 0 0 1 0-4.6Z"/>
+                            </svg>
+                        </button>
+                    </label>
+
+                    <a class="forgot-link" href="#">Forgot your password?</a>
+
+                    <div class="form-bottom">
+                        <p class="terms">By accessing you confirm that you are at least 18 years old and agree to the <a href="https://docs.betfury.com/betfury/terms-of-services" target="_blank" rel="noreferrer">Terms of service</a></p>
+
+                        <button class="login-btn" type="submit">Login</button>
+
+                        <div class="divider"><span>OR</span></div>
+
+                        <div class="login-variants login-variants--wrapped-variants" aria-label="Alternative login methods">
+                            <div class="login-variant">
+                                <div class="login-variant__tooltip login-variant__tooltip--gmail">Gmail</div>
+                                <button class="login-variant__btn" type="button" id="gmail">
+                                    <span class="login-variant__icon">
+                                        <svg viewBox="0 0 24 25" aria-hidden="true"><use href="#icon-google-white"></use></svg>
+                                    </span>
+                                </button>
+                            </div>
+                            <div class="login-variant">
+                                <div class="login-variant__tooltip login-variant__tooltip--metamask">MetaMask</div>
+                                <button class="login-variant__btn" type="button" id="metamask">
+                                    <span class="login-variant__icon">
+                                        <svg viewBox="0 0 24 25" aria-hidden="true"><use href="#icon-metamask-white"></use></svg>
+                                    </span>
+                                </button>
+                            </div>
+                            <div class="login-variant">
+                                <div class="login-variant__tooltip login-variant__tooltip--telegram">Telegram</div>
+                                <button class="login-variant__btn" type="button" id="telegram">
+                                    <span class="login-variant__icon">
+                                        <svg viewBox="0 0 24 25" aria-hidden="true"><use href="#icon-telegram-white"></use></svg>
+                                    </span>
+                                </button>
+                            </div>
+                            <div class="login-variant">
+                                <div class="login-variant__tooltip login-variant__tooltip--ton-connect">Ton Connect</div>
+                                <button class="login-variant__btn" type="button" id="ton-connect">
+                                    <span class="login-variant__icon">
+                                        <svg viewBox="0 0 24 25" aria-hidden="true"><use href="#icon-ton-wallet-white"></use></svg>
+                                    </span>
+                                </button>
+                            </div>
+                            <div class="login-variant">
+                                <div class="login-variant__tooltip login-variant__tooltip--trust-wallet">TrustWallet</div>
+                                <button class="login-variant__btn" type="button" id="trust-wallet">
+                                    <span class="login-variant__icon">
+                                        <svg viewBox="0 0 20 22" aria-hidden="true"><use href="#icon-trust-wallet-white"></use></svg>
+                                    </span>
+                                </button>
+                            </div>
+                            <div class="login-variant">
+                                <div class="login-variant__tooltip login-variant__tooltip--OTHERS login-variant__tooltip--side">Show More</div>
+                                <button class="login-variant__btn" type="button" id="OTHERS">
+                                    <span class="login-variant__others">+3</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </section>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
